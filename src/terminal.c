@@ -127,7 +127,7 @@ static void cmd_help(void){
     printf("type 'man <command>' for details\n");
 }
 
-static void cmd_man(void){
+static void cmd_man(void){ // long if else stuff for man
     if (arg[0] == '\0'){
         printf("What manual page do you want?\n");
     }
