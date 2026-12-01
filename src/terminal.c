@@ -16,8 +16,6 @@ static char cmd[32];
 static char arg[64];
 static char username[16] = "guest";
 
-static char history[HISTORY_MAX][INPUT_SIZE];
-static int history_count = 0;
 
 static int trace = 0;
 static int game_over = 0;
@@ -50,18 +48,7 @@ static void strip_newline(char *s){
     s[strcspn(s, "\n")] = '\0';
 }
 
-static void add_history(const char *line){
-    if (history_count < HISTORY_MAX){
-        strcpy(history[history_count], line);
-        history_count++;
-    } else {
-        // full: drop the oldest entry, shift everything up
-        for (int i = 1; i < HISTORY_MAX; i++){
-            strcpy(history[i - 1], history[i]);
-        }
-        strcpy(history[HISTORY_MAX - 1], line);
-    }
-}
+
 
 // File system: picks the default files or the current layer's files
 static int file_count(void){
@@ -101,12 +88,6 @@ static void cmd_cat(void){
     printf("cat: %s: No such file or directory\n", arg);
 }
 
-static void cmd_history(void){
-    for (int i = 0; i < history_count; i++){
-        printf("%4d  %s\n", i + 1, history[i]);
-    }
-}
-
 static void cmd_status(void){
     printf("user:   %s\n", username);
     printf("host:   vanguard\n");
@@ -117,14 +98,18 @@ static void cmd_status(void){
 
 static void cmd_help(void){
     printf("available commands:\n");
-    printf("  ls  cat  whoami  pwd  hostname\n");
-    printf("  history  trace  status  connect\n");
-    printf("  help  man  exit\n");
+    //printf("  ls  cat  whoami  pwd  hostname\n");
+    //printf("  history  trace  status  connect\n");
+    //printf("  help  man  exit\n");
+    printf("GENERAL:\n");
+    printf("  ls  cat  whoami  pwd  hostname  man  exit\n");
+    printf("ACCESS:\n");
+    printf("  trace  status  connect\n\n");
     if (current_layer == 3){
         printf("layer commands:\n");
         printf("  decrypt  hint\n");
     }
-    printf("type 'man <command>' for details\n");
+    printf("type 'man <command>' for details of usage of command.\n");
 }
 
 static void cmd_man(void){ // long if else stuff for man
@@ -146,9 +131,7 @@ static void cmd_man(void){ // long if else stuff for man
     else if (strcmp(arg, "hostname") == 0){
         printf("hostname - print the name of this machine\n");
     }
-    else if (strcmp(arg, "history") == 0){
-        printf("history - list previously entered commands\n");
-    }
+    
     else if (strcmp(arg, "trace") == 0){
         printf("trace - show how close VANGUARD is to locating you\n");
     }
@@ -212,8 +195,6 @@ void run_terminal(void){
             continue;
         }
 
-        add_history(input);
-
         if (strcmp(cmd, "whoami") == 0){
             printf("%s\n", username);
         }
@@ -228,9 +209,6 @@ void run_terminal(void){
         }
         else if (strcmp(cmd, "cat") == 0){
             cmd_cat();
-        }
-        else if (strcmp(cmd, "history") == 0){
-            cmd_history();
         }
         else if (strcmp(cmd, "trace") == 0){
             printf("trace: %d%%\n", trace);
