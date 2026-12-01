@@ -7,6 +7,7 @@ set(CMAKE_C_EXTENSIONS OFF)
 
 add_executable(root_breach
     src/main.c
+    src/mainmenu.c
     src/boot.c
     src/terminal.c
     src/layer3.c

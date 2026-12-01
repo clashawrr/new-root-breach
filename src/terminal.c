@@ -135,7 +135,7 @@ static void cmd_man(void){ // long if else stuff for man
         printf("ls - list files in the current directory\n");
     }
     else if (strcmp(arg, "cat") == 0){
-        printf("cat <file> - print the contents of a file\n");
+        printf("cat <file> - shows the contents of a file\n");
     }
     else if (strcmp(arg, "whoami") == 0){
         printf("whoami - print the current user\n");
@@ -150,7 +150,7 @@ static void cmd_man(void){ // long if else stuff for man
         printf("history - list previously entered commands\n");
     }
     else if (strcmp(arg, "trace") == 0){
-        printf("trace - show how close the system is to locating you\n");
+        printf("trace - show how close VANGUARD is to locating you\n");
     }
     else if (strcmp(arg, "status") == 0){
         printf("status - show user, host, layer and trace level\n");
@@ -248,6 +248,7 @@ void run_terminal(void){
             cmd_connect();
         }
         else if (strcmp(cmd, "exit") == 0){
+            printf("session terminated.");
             break;
         }
         else if (current_layer == 3 && layer3_command(cmd, arg)){
@@ -264,8 +265,9 @@ void run_terminal(void){
         }
 
         if (game_over){
-            printf("\n[!] your ip has been traced. connection terminated.\n");
+            printf("\n[!] your ip has been traced. count your days. connection terminated.\n");
             break;
         }
     }
+    printf("\n");
 }

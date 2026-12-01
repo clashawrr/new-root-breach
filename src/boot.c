@@ -90,7 +90,8 @@ static const char *boot_text[] = {
     "         Starting OpenSSH server daemon...",
     "[  OK  ] Started OpenSSH server daemon.",
 
-    "[  OK  ] Reached target Multi-User System."
+    "[  OK  ] Reached target Multi-User System.",
+    "type 'help' for a list of commands"
 };
 
 static const int boot_delay[] = {

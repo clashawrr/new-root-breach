@@ -1,10 +1,6 @@
 #include <stdio.h>
-
-void run_boot(void);
-void run_terminal(void);
-
+void mainmenu(void);
 int main(void){
-    run_boot();
-    run_terminal();
+    mainmenu();
     return 0;
 }
