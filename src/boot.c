@@ -34,7 +34,7 @@ static void wait_ms(int ms){
 // Line i is printed, then the program waits boot_delay[i] ms.
 // Keep both arrays the same length and in the same order.
 static const char *boot_text[] = {
-    /*"Linux version 5.8.0-53-generic (buildd@root-breach) (gcc 13.2.0) #1-Ubuntu SMP PREEMPT_DYNAMIC",
+    "Linux version 5.8.0-53-generic (buildd@root-breach) (gcc 13.2.0) #1-Ubuntu SMP PREEMPT_DYNAMIC",
     "Command line: BOOT_IMAGE=/boot/vmlinuz-5.8.0-53-generic root=UUID=rb-7f31 ro nomodeset",
     "KERNEL supported cpus:",
     "  Intel GenuineIntel",
@@ -90,7 +90,7 @@ static const char *boot_text[] = {
     "         Starting OpenSSH server daemon...",
     "[  OK  ] Started OpenSSH server daemon.",
 
-    "[  OK  ] Reached target Multi-User System.", */
+    "[  OK  ] Reached target Multi-User System.\n", 
     "type 'help' for a list of commands"
 };
 
@@ -124,13 +124,13 @@ void run_boot(void){
     fflush(stdout);
 
     // prints kernel version
-    printf("[DEBUG: ADD BOOT TEXT BEFORE RELEASE] Loading Linux version %s ...\n", KERNEL_VERSION);
+    printf("Loading Linux version %s ...\n", KERNEL_VERSION);
     fflush(stdout);
-    //wait_ms(300);
+    wait_ms(300);
 
-    //printf("Loading initial ramdisk ...\n");
-    //fflush(stdout);
-    //wait_ms(4000);   // the 4 second pause before the kernel text
+    printf("Loading initial ramdisk ...\n");
+    fflush(stdout);
+    wait_ms(4000);   // the 4 second pause before the kernel text
 
     int count = (int)(sizeof(boot_text) / sizeof(boot_text[0]));
 

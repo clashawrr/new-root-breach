@@ -117,6 +117,7 @@ int layer3_command(const char *cmd, const char *arg){
         if (strcmp(attempt, password) == 0){
             printf("decryption successful.\n");
             printf("password: %s\n", attempt);
+            printf("use 'sudo -i' to enter root terminal.");
         } else {
             printf("decryption failed.\n");
             add_trace(10);
