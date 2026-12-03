@@ -10,7 +10,7 @@ add_executable(root_breach
     src/mainmenu.c
     src/boot.c
     src/terminal.c
-    src/layer3.c
+    src/newlayer3.c
 )
 
 if(MSVC)
