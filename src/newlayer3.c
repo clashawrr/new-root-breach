@@ -30,7 +30,7 @@ static char passwd[] = "password";   // gets encrypted in place
 static int hasDecrypted = 0;         // 1 once the player finds the right shift
 
 // code for windows terminal font coloring
-static void enable_red_ansi(void) {
+void enable_red_ansi(void) {
 #ifdef _WIN32
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
     DWORD mode = 0;

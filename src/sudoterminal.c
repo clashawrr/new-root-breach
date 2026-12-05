@@ -6,6 +6,7 @@
 
 
     int isVanguardDisabled=0;
+    void enable_red_ansi(void);
     int run_deploy_sequence(void);
     void disablevanguard(void);
     void unisleep(int i);
