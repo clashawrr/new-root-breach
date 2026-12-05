@@ -231,9 +231,19 @@ int run_new_layer3(int trace_in) {
 
     printf("type help for a list of commands\n\n");
     printf("a password has been intercepted.\n");
-    printf("The Caesar cipher works by replacing each letter in a string with another letter a fixed number of positions down the alphabet.\n\n");
-    printf("your task is to decrypt the password using the shift value printed in the logs. The password is encrypted using a random shift between 1 and 25.\n\n");
+    //printf("The Caesar cipher works by replacing each letter in a string with another letter a fixed number of positions down the alphabet.\n\n");
+   
+    printf("Caesar Cipher: It is a secret code technique in which each letter of a message is replaced by another letter by shifting it a fixed number of places in the alphabet.\n\n");
+    printf("Example:\n");
+    printf("- A -> D\n");
+    printf("- B -> E\n");
+    printf("- C -> F\n");
+    printf("If we shift every letter by 3 places:\n\n");
+    printf("HELLO -> KHOOR\n\n");
+    printf("It is like moving letters forward in the alphabet to create a secret message!\n");
+    
     printf("not everything in the logs is relevant to the password. The password is a single word.\n\n");
+     printf("your task is to decrypt the password using the shift value printed in the logs.\n\n");
     printf("encrypted password: %s\n\n", passwd);
 #if DEBUG_SHOW_SHIFT
     printf("[DEBUG DELETE B4 release!] shift = %d\n", shift);

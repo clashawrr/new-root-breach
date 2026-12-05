@@ -45,6 +45,7 @@
                 printf("  ls  cat  whoami  pwd  hostname  man  clear  exit\n");
                 printf("ACCESS:\n");
                 printf("  trace  status  deploy  vanguard \n\n");
+                printf("type 'vanguard' for details of usage of the command\n");
                 printf("type 'man <command>' for details of usage of command.\n\n");
             }
             else if (strcmp(cmd, "ls") == 0) {
@@ -189,7 +190,7 @@
                 }
                 else if (strcmp(arg, "deploy") == 0) {
                     printf("deploy: usage: deploy\n");
-                    printf("[placeholder] describe what deploy does.\n");
+                    printf("deploys malware\n");
                 }
                 else if (strcmp(arg, "exit") == 0) {
                     printf("exit: usage: exit\n");
