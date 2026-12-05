@@ -11,6 +11,11 @@ void mainmenu(void){
     fflush(stdout);
     printf("[placeholder] rootbreach v0.1\n\n");
     printf("resize your terminal to fullscreen for best experience.\n\n");
+    printf("for best experience, use either:\n");
+    printf("Windows 10 1511+ \n");
+    printf("Windows 11\n");
+    printf("All macOS versions\n");
+    printf("All linux kernels\n");
     printf("[start] to start\n");
     printf("[exit] to exit\n");
     char input[100];
