@@ -3,7 +3,15 @@
 #include <time.h>
 #include <stdlib.h>
 
-#define WRONG_GUESS_COST 20//for debug only
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
+#ifndef ENABLE_VIRTUAL_TERMINAL_PROCESSING
+#define ENABLE_VIRTUAL_TERMINAL_PROCESSING 0x0004
+#endif
+
+#define WRONG_GUESS_COST 20     // for debug only
 #define DEBUG_SHOW_SHIFT 1      // set to 0 before release
 #define GREEN "\033[1;32m"
 #define RESET "\033[0m"
@@ -15,7 +23,14 @@ void decryptanimation(void);
 void spinforsec(int n);
 void unisleep(int nms);
 
-void enable_red_ansi(void) { //code for windows terminal font coloring
+static int shift = 0;                // the one shared shift (logs read this)
+static int ready = 0;                // has the shift been generated yet?
+static int trace = 0;
+static char passwd[] = "password";   // gets encrypted in place
+static int hasDecrypted = 0;         // 1 once the player finds the right shift
+
+// code for windows terminal font coloring
+static void enable_red_ansi(void) {
 #ifdef _WIN32
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
     DWORD mode = 0;
@@ -25,12 +40,6 @@ void enable_red_ansi(void) { //code for windows terminal font coloring
 #endif
 }
 
-static int shift = 0;           // the one shared shift (logs read this)
-static int ready = 0;           // has the shift been generated yet?
-static int trace = 0;
-static char passwd[] = "password";   // gets encrypted in place
-static int sudoBeforePassword=0;
-
 // returns 1 if n is prime, 0 if not
 static int is_prime(int n) {
     if (n < 2) return 0;              // 0 and 1 are not prime
@@ -39,6 +48,7 @@ static int is_prime(int n) {
     }
     return 1;
 }
+
 // ends the game if trace has reached 100
 static void check_game_over(void) {
     if (trace >= 100) {
@@ -50,7 +60,7 @@ static void check_game_over(void) {
         printf("============================================================\n");
         printf("VANGUARD has locked your terminal session.\n");
         fflush(stdout);
-        unisleep(2);
+        unisleep(2000);
 
         printf("Every keystroke, failed cipher attempt, and rogue packet has\n");
         printf("been written to immutable audit logs.\n\n");
@@ -80,8 +90,6 @@ static void check_game_over(void) {
         exit(0);
     }
 }
-// ends the game if trace has reached 100
-
 
 // Encrypts str in place with a random shift (1..25), stores it in out_shift
 static int caesar_random_shift(char *str, int *out_shift) {
@@ -137,22 +145,19 @@ static void securitylog(void) {
     // current key (real)
     if (is_prime(shift % 10)) printf("[sec] 02:19:41 keyvault: shift key unit digit is prime\n");
     else printf("[sec] 02:19:41 keyvault: shift key unit digit is not prime\n");
-    printf("[sec] job 552 finished in 76 ms.\n");
-    printf("[sec] WARN: 27 records removed from /var/log/secure.\n");
+    printf("[sec] 02:19:50 job 552 finished in 76 ms.\n");
+    printf("[sec] 02:19:58 WARN: 27 records removed from /var/log/secure.\n");
 }
 
 static void archivelog(void) {
-    printf("[arc] 02:22:40 backup job started: /archive/ops\n");
-    printf("[arc] 02:22:43 process 5190 exited with code 2\n");
-    printf("[arc] 02:22:45 checksum 0x71be verified\n");
-    printf("[arc] 02:22:48 WARN: 14 records removed, no operator logged\n");
-    printf("[arc] 02:22:50 cron: job 640 finished in 452 ms\n");
+    printf("[arc] 02:22:05 backup job started: /archive/ops\n");
+    printf("[arc] 02:22:09 process 5190 exited with code 2\n");
+    printf("[arc] 02:22:12 checksum 0x71be verified\n");
     // old key (decoy)
     if ((shift / 10) % 2 == 0) printf("[arc] 02:22:20 keyvault: key shift tens digit is not a multiple of 2\n");
     else printf("[arc] 02:22:20 keyvault: key shift tens digit is a multiple of 2\n");
-
+    printf("[arc] 02:22:33 WARN: 14 records removed, no operator logged\n");
     printf("[arc] 02:22:47 keyvault: KEY ROTATED\n");
-
     // current key (real)
     if ((shift / 10) % 2 == 0) printf("[arc] 02:22:53 keyvault: key shift tens digit is a multiple of 2\n");
     else printf("[arc] 02:22:53 keyvault: key shift tens digit is not a multiple of 2\n");
@@ -163,13 +168,13 @@ static void archivelog(void) {
 }
 
 static void networklog(void) {
-    printf("[net] sshd: accepted connection from 10.100.200.1:8090\n");
-    printf("[net] sshd: accepted key from srvc_backup from 10.13.1.1\n");
-    printf("[net] linked up 3 peers\n");
-    printf("[net] 02:27:15 ERR: outbound transfer to 203.0.113.9 not in allowlist\n");
+    printf("[net] 02:26:40 sshd: accepted connection from 10.100.200.1:8090\n");
+    printf("[net] 02:26:52 sshd: accepted key from srvc_backup from 10.13.1.1\n");
+    printf("[net] 02:26:58 linked up 3 peers\n");
     // old key (decoy)
     if (shift <= 12) printf("[net] 02:27:03 keyvault sync: key shift range: 13-25\n");
     else printf("[net] 02:27:03 keyvault sync: key shift range: 1-12\n");
+    printf("[net] 02:27:15 ERR: outbound transfer to 203.0.113.9 not in allowlist\n");
     printf("[net] 02:27:19 keyvault: KEY ROTATED\n");
     // current key (real)
     if (shift <= 12) printf("[net] 02:27:23 keyvault sync: key shift range: 1-12\n");
@@ -198,7 +203,7 @@ static void do_decrypt(const char *arg) {
 
     if (guess == shift) {
         printf("decryption successful!\n");
-        sudoBeforePassword=1;
+        hasDecrypted = 1;
         printf(GREEN "password: password" RESET "\n");
         printf("use 'sudo -i' to enter root terminal.\n");
     } else {
@@ -290,6 +295,11 @@ int run_new_layer3(int trace_in) {
         else if (strcmp(cmd, "sudo") == 0) {
             if (strcmp(arg, "-i") != 0) {
                 printf("usage: sudo -i\n");
+            }
+            else if (hasDecrypted == 0) {
+                printf("sudo: authentication failure\n");
+                trace += WRONG_GUESS_COST;
+                check_game_over();
             }
             else {
                 char pw[40];
