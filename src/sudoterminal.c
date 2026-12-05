@@ -1,9 +1,16 @@
     #include <stdio.h>
     #include <string.h>
+    #define RESET "\033[0m"
+    #define RED   "\033[1;31m"
+    #include <stdlib.h>
+
 
     int isVanguardDisabled=0;
     int run_deploy_sequence(void);
     void disablevanguard(void);
+    void unisleep(int i);
+    void spinforsec(int i);
+    void enable_red_ansi(void);
   
     // Takes the current trace, returns it when the root session ends.
     int sudoterminal(int trace_in) {
@@ -13,6 +20,7 @@
         int trace = trace_in;
 
         printf("type help for a list of commands\n");
+        printf("deploy only after disabling VANGUARD or face the consequences.\n\n");
 
         while (trace < 100) {
             printf("root@vanguard:~# ");
@@ -77,7 +85,45 @@
             else if (strcmp(cmd, "deploy") == 0) {
                 // TODO: write what deploy does
                 if (isVanguardDisabled==0){
-                    printf("deploy: vanguard is enabled, cannot deploy\n");
+                    enable_red_ansi();
+                    printf("\n" RED);
+                    printf("============================================================\n");
+                    printf(" [ALERT] INTRUSION DETECTED\n");
+                    printf("============================================================\n");
+                    printf("you were trying to run malware.\n");
+                    unisleep(1000);
+                    printf("VANGUARD has locked your terminal session.\n");
+                    fflush(stdout);
+                    unisleep(2000);
+
+                    printf("Every keystroke, failed cipher attempt, and rogue packet has\n");
+                    printf("been written to immutable audit logs.\n\n");
+                    fflush(stdout);
+                    unisleep(5000);
+
+                    printf("  > Uplink severed: root@vanguard terminated\n");
+                    fflush(stdout);
+                    unisleep(1000);
+
+                    printf("  > Source origin triangulated and flagged\n");
+                    fflush(stdout);
+                    unisleep(1000);
+
+                    printf("  > deploying countermeasures...");
+                    fflush(stdout);
+                    spinforsec(5);
+
+                    printf("\n");
+                    printf("your location has been traced\n");
+                    printf("Count your days.\n");
+                    printf("============================================================\n");
+                    printf("                         GAME OVER\n");
+                    printf("============================================================\n");
+                    printf(RESET);
+                    fflush(stdout);
+                    exit(0);
+                
+
                 }
                 else{
                     run_deploy_sequence();

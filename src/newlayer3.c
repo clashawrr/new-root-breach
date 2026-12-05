@@ -2,26 +2,86 @@
 #include <string.h>
 #include <time.h>
 #include <stdlib.h>
-/*idea: unit digit and tens digit:
-    #if unit and tens prime then we say that unit/tens is prime
-    #if composite then we say the number is divisor of some number etc
-    think of other ways to "encrypt" digits so that player acc
-    gets them wrong and increases the trace meter cuz the current design
-    is so goddamn easy man*/
 
-#define WRONG_GUESS_COST 10
+#define WRONG_GUESS_COST 20//for debug only
 #define DEBUG_SHOW_SHIFT 1      // set to 0 before release
 #define GREEN "\033[1;32m"
 #define RESET "\033[0m"
+#define RED   "\033[1;31m"
 
-// Provided by sudoterminal.c
+// Provided by other files
 int sudoterminal(int trace_in);
 void decryptanimation(void);
+void spinforsec(int n);
+void unisleep(int nms);
+
+void enable_red_ansi(void) { //code for windows terminal font coloring
+#ifdef _WIN32
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD mode = 0;
+    if (hOut != INVALID_HANDLE_VALUE && GetConsoleMode(hOut, &mode)) {
+        SetConsoleMode(hOut, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
+    }
+#endif
+}
 
 static int shift = 0;           // the one shared shift (logs read this)
 static int ready = 0;           // has the shift been generated yet?
 static int trace = 0;
 static char passwd[] = "password";   // gets encrypted in place
+static int sudoBeforePassword=0;
+
+// returns 1 if n is prime, 0 if not
+static int is_prime(int n) {
+    if (n < 2) return 0;              // 0 and 1 are not prime
+    for (int i = 2; i < n; i++) {
+        if (n % i == 0) return 0;     // found a divisor
+    }
+    return 1;
+}
+// ends the game if trace has reached 100
+static void check_game_over(void) {
+    if (trace >= 100) {
+        enable_red_ansi();
+
+        printf("\n" RED);
+        printf("============================================================\n");
+        printf(" [ALERT] INTRUSION DETECTED\n");
+        printf("============================================================\n");
+        printf("VANGUARD has locked your terminal session.\n");
+        fflush(stdout);
+        unisleep(2);
+
+        printf("Every keystroke, failed cipher attempt, and rogue packet has\n");
+        printf("been written to immutable audit logs.\n\n");
+        fflush(stdout);
+        unisleep(5000);
+
+        printf("  > Uplink severed: layer3@vanguard terminated\n");
+        fflush(stdout);
+        unisleep(1000);
+
+        printf("  > Source origin triangulated and flagged\n");
+        fflush(stdout);
+        unisleep(1000);
+
+        printf("  > deploying countermeasures...");
+        fflush(stdout);
+        spinforsec(5);
+
+        printf("\n");
+        printf("your location has been traced.\n");
+        printf("Count your days.\n");
+        printf("============================================================\n");
+        printf("                         GAME OVER\n");
+        printf("============================================================\n");
+        printf(RESET);
+        fflush(stdout);
+        exit(0);
+    }
+}
+// ends the game if trace has reached 100
+
 
 // Encrypts str in place with a random shift (1..25), stores it in out_shift
 static int caesar_random_shift(char *str, int *out_shift) {
@@ -50,7 +110,7 @@ static void encryptionlog(void) {
     printf("[enc] process 7522 exited with code 1.\n");
     printf("[enc] WARN: 12 records removed from /var/log/secure.\n");
     printf("[enc] WARN: 3 records removed from /var/log/auth.log.\n");
-    printf("[enc] NOTE: letter value is added to shift and new value is the encrypted letter.\n");
+    printf("[enc] keyvault: values logged before a KEY ROTATED event are to be ignored.\n");
     printf("[enc] WARN: 1 record removed from /var/log/messages.\n");
     printf("[enc] NOTE: checksum 0x3fa1 verified.\n");
     printf("[enc] job 552 finished in 76 ms.\n");
@@ -70,7 +130,13 @@ static void securitylog(void) {
     printf("[sec] process 3862 exited with code 1.\n");
     printf("[sec] checksum 0x9f2a verified.\n");
     printf("[cfdisk] disk: /dev/nvme0n1p2 usage 71%%.\n");
-    printf("[sec] keyvault: shift key unit digit, %d\n", shift % 10);
+    // old key (decoy: says the opposite)
+    if (is_prime(shift % 10)) printf("[sec] 02:19:02 keyvault: shift key unit digit is not prime\n");
+    else printf("[sec] 02:19:02 keyvault: shift key unit digit is prime\n");
+    printf("[sec] 02:19:30 keyvault: KEY ROTATED\n");
+    // current key (real)
+    if (is_prime(shift % 10)) printf("[sec] 02:19:41 keyvault: shift key unit digit is prime\n");
+    else printf("[sec] 02:19:41 keyvault: shift key unit digit is not prime\n");
     printf("[sec] job 552 finished in 76 ms.\n");
     printf("[sec] WARN: 27 records removed from /var/log/secure.\n");
 }
@@ -81,7 +147,15 @@ static void archivelog(void) {
     printf("[arc] 02:22:45 checksum 0x71be verified\n");
     printf("[arc] 02:22:48 WARN: 14 records removed, no operator logged\n");
     printf("[arc] 02:22:50 cron: job 640 finished in 452 ms\n");
-    printf("[arc] 02:22:53 keyvault: key shift, tens digit: %d\n", shift / 10);
+    // old key (decoy)
+    if ((shift / 10) % 2 == 0) printf("[arc] 02:22:20 keyvault: key shift tens digit is not a multiple of 2\n");
+    else printf("[arc] 02:22:20 keyvault: key shift tens digit is a multiple of 2\n");
+
+    printf("[arc] 02:22:47 keyvault: KEY ROTATED\n");
+
+    // current key (real)
+    if ((shift / 10) % 2 == 0) printf("[arc] 02:22:53 keyvault: key shift tens digit is a multiple of 2\n");
+    else printf("[arc] 02:22:53 keyvault: key shift tens digit is not a multiple of 2\n");
     printf("[arc] 02:22:55 disk: /dev/nvme0n1p2 usage 58%%\n");
     printf("[arc] 02:22:58 firewall: blocked 203.0.113.140\n");
     printf("[arc] 02:23:00 note: someone keeps editing these files\n");
@@ -93,8 +167,13 @@ static void networklog(void) {
     printf("[net] sshd: accepted key from srvc_backup from 10.13.1.1\n");
     printf("[net] linked up 3 peers\n");
     printf("[net] 02:27:15 ERR: outbound transfer to 203.0.113.9 not in allowlist\n");
-    printf("[net] 02:27:23 keyvault sync: key shift range: %s\n",
-           (shift <= 12) ? "low (1-12)" : "high (13-25)");
+    // old key (decoy)
+    if (shift <= 12) printf("[net] 02:27:03 keyvault sync: key shift range: 13-25\n");
+    else printf("[net] 02:27:03 keyvault sync: key shift range: 1-12\n");
+    printf("[net] 02:27:19 keyvault: KEY ROTATED\n");
+    // current key (real)
+    if (shift <= 12) printf("[net] 02:27:23 keyvault sync: key shift range: 1-12\n");
+    else printf("[net] 02:27:23 keyvault sync: key shift range: 13-25\n");
     printf("[net] 02:27:25 cron: job 391 finished in 120 ms\n");
     printf("[net] 02:27:28 ERR: trace route requested by VANGUARD\n");
     printf("[net] 02:27:30 firewall: blocked 203.0.113.140\n");
@@ -115,17 +194,18 @@ static void do_decrypt(const char *arg) {
         return;
     }
 
+    decryptanimation();
+
     if (guess == shift) {
-        //printf("decrypted!\n");
-        decryptanimation();
         printf("decryption successful!\n");
-        printf(GREEN "password: password" RESET "\n"); // check functionality on windows.
+        sudoBeforePassword=1;
+        printf(GREEN "password: password" RESET "\n");
         printf("use 'sudo -i' to enter root terminal.\n");
     } else {
-        decryptanimation();
         printf("decryption failed.\n");
         trace += WRONG_GUESS_COST;
     }
+    check_game_over();
 }
 
 /* ---------- entry point ---------- */
@@ -145,6 +225,7 @@ int run_new_layer3(int trace_in) {
     }
 
     printf("type help for a list of commands\n\n");
+    printf("a password has been intercepted.\n");
     printf("The Caesar cipher works by replacing each letter in a string with another letter a fixed number of positions down the alphabet.\n\n");
     printf("your task is to decrypt the password using the shift value printed in the logs. The password is encrypted using a random shift between 1 and 25.\n\n");
     printf("not everything in the logs is relevant to the password. The password is a single word.\n\n");
@@ -201,9 +282,6 @@ int run_new_layer3(int trace_in) {
                 printf("\n");
                 networklog();
             }
-            else if (strcmp(arg, "security.log") == 0) securitylog();
-            else if (strcmp(arg, "archive.log") == 0) archivelog();
-            else if (strcmp(arg, "network.log") == 0) networklog();
             else printf("cat: %s: No such file or directory\n", arg);
         }
         else if (strcmp(cmd, "decrypt") == 0) {
@@ -231,6 +309,7 @@ int run_new_layer3(int trace_in) {
                 else {
                     printf("sudo: incorrect password\n");
                     trace += WRONG_GUESS_COST;
+                    check_game_over();
                 }
             }
         }

@@ -13,6 +13,76 @@
 #define GREEN "\033[1;32m"
 #define RESET "\033[0m"
 
+/* ---------- timing (works on Windows, Linux, macOS) ---------- */
+
+static void sleep_ms(unsigned int ms) {
+    if (ms == 0) {
+        return;
+    }
+#ifdef _WIN32
+    Sleep(ms);
+#else
+    struct timespec req;
+    req.tv_sec = (time_t)(ms / 1000u);
+    req.tv_nsec = (long)((ms % 1000u) * 1000000L);
+    while (nanosleep(&req, &req) == -1) {
+        if (errno != EINTR) {
+            break;
+        }
+    }
+#endif
+}
+
+static double now_seconds(void) {
+#ifdef _WIN32
+    static LARGE_INTEGER freq = {0};
+    LARGE_INTEGER counter;
+    if (freq.QuadPart == 0) {
+        QueryPerformanceFrequency(&freq);
+    }
+    QueryPerformanceCounter(&counter);
+    return (double)counter.QuadPart / (double)freq.QuadPart;
+#else
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
+#endif
+}
+
+static void setup_console(void) {
+#ifdef _WIN32
+    HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD mode = 0;
+    SetConsoleOutputCP(CP_UTF8);
+    if (h != INVALID_HANDLE_VALUE && GetConsoleMode(h, &mode)) {
+        SetConsoleMode(h, mode | 0x0004);   // enable ANSI colors
+    }
+#endif
+}
+
+void spinforsec(int n) {
+    if (n <= 0) {
+        return;
+    }
+
+    setup_console();
+
+    const char frames[4] = {'|', '/', '-', '\\'};
+    double start = now_seconds();
+    double target = (double)n;
+    int idx = 0;
+
+    while ((now_seconds() - start) < target) {
+        printf("\r%c ", frames[idx % 4]);
+        fflush(stdout);
+        idx++;
+        sleep_ms(100);
+    }
+
+    printf("\r  \r");
+    fflush(stdout);
+}
+
 void decryptanimation(void) {
     static const char *eighths[8] = {" ", "▏", "▎", "▍", "▌", "▋", "▊", "▉"};
     const int bar_width = 32;
@@ -237,52 +307,6 @@ void disablevanguard(void) {
     printf(" -> " GREEN "[DISABLED]" RESET "\n");
     fflush(stdout);
 }
-/* ---------- timing (works on Windows, Linux, macOS) ---------- */
-
-static void sleep_ms(unsigned int ms) {
-    if (ms == 0) {
-        return;
-    }
-#ifdef _WIN32
-    Sleep(ms);
-#else
-    struct timespec req;
-    req.tv_sec = (time_t)(ms / 1000u);
-    req.tv_nsec = (long)((ms % 1000u) * 1000000L);
-    while (nanosleep(&req, &req) == -1) {
-        if (errno != EINTR) {
-            break;
-        }
-    }
-#endif
-}
-
-static double now_seconds(void) {
-#ifdef _WIN32
-    static LARGE_INTEGER freq = {0};
-    LARGE_INTEGER counter;
-    if (freq.QuadPart == 0) {
-        QueryPerformanceFrequency(&freq);
-    }
-    QueryPerformanceCounter(&counter);
-    return (double)counter.QuadPart / (double)freq.QuadPart;
-#else
-    struct timespec ts;
-    clock_gettime(CLOCK_MONOTONIC, &ts);
-    return (double)ts.tv_sec + (double)ts.tv_nsec * 1e-9;
-#endif
-}
-
-static void setup_console(void) {
-#ifdef _WIN32
-    HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
-    DWORD mode = 0;
-    SetConsoleOutputCP(CP_UTF8);
-    if (h != INVALID_HANDLE_VALUE && GetConsoleMode(h, &mode)) {
-        SetConsoleMode(h, mode | 0x0004);   // enable ANSI colors
-    }
-#endif
-}
 
 /* ---------- stages ---------- */
 
@@ -421,7 +445,10 @@ static const char *shutdown_lines[] = {
     "[ 1429.015330] systemd-shutdown[1]: Syncing filesystems and block devices.",
     "[ 1429.028910] systemd-shutdown[1]: Powering off.",
     "[ 1429.041229] acpi: Preparing to enter system sleep state S5",
-    "[ 1429.055812] reached target poweroff"
+    "[ 1429.055812] reached target poweroff",
+    "============================================================",
+                             "                  GAME OVER",
+    "============================================================"
 };
 
 static void print_shutdown_logs(unsigned int line_delay_ms) {
