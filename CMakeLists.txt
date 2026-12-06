@@ -13,10 +13,15 @@ add_executable(root_breach
     src/newlayer3.c
     src/sudoterminal.c
     src/animations.c
+    src/common.c
+    src/layer1.c
+    src/placeholderlayer2.c
 )
 
 if(MSVC)
     target_compile_options(root_breach PRIVATE /W4)
+    target_compile_definitions(root_breach PRIVATE _CRT_SECURE_NO_WARNINGS)
+
 else()
     target_compile_options(root_breach PRIVATE -Wall -Wextra -Wpedantic)
 endif()

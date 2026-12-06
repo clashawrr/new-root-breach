@@ -5,7 +5,9 @@
 #define HISTORY_MAX  50
 #define CLEAR_SCREEN "\033[2J\033[3J\033[H"
 
-// The only link to layer 3. Takes the current trace, returns the trace on exit.
+// Links to the layers. Each takes the current trace, returns the trace on exit.
+int run_layer1(int trace_in);
+
 int run_new_layer3(int trace_in);
 
 static char input[INPUT_SIZE];
@@ -86,7 +88,7 @@ static void cmd_help(void){
     printf("GENERAL:\n");
     printf("  ls  cat  whoami  pwd  hostname  history  man  clear  exit\n");
     printf("ACCESS:\n");
-    printf("  trace  status  layer3\n\n");
+    printf("  trace  status layer1 layer3\n\n");
     printf("type 'man <command>' for details of usage of command.\n\n");
 }
 
@@ -120,6 +122,9 @@ static void cmd_man(void){
     }
     else if (strcmp(arg, "status") == 0){
         printf("status - show user, host and trace level\n");
+    }
+    else if (strcmp(arg, "layer1") == 0){
+        printf("layer1 - open a session on security layer 1\n");
     }
     else if (strcmp(arg, "layer3") == 0){
         printf("layer3 - open a session on security layer 3\n");
@@ -197,6 +202,9 @@ void run_terminal(void){
         }
         else if (strcmp(cmd, "man") == 0){
             cmd_man();
+        }
+        else if (strcmp(cmd, "layer1") == 0){
+            trace = run_layer1(trace);
         }
         else if (strcmp(cmd, "layer3") == 0){
             // hand control to layer 3; get the trace back when it ends
