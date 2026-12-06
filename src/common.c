@@ -9,6 +9,9 @@
 #include <windows.h>
 #endif
 
+#define RED_ON  "\033[1;31m"   // turn text red
+#define RED_OFF "\033[0m"      // back to normal colour
+
 /* Commands that every layer shares. No other file needs to repeat them. */
 
 // Prints the prompt, reads a line, splits it. Returns 0 on end of input.
@@ -38,14 +41,6 @@ int common_command(const char cmd[], int trace) {
     return 1;
 }
 
-// Same ending as layer 3: the game stops when trace reaches 100
-void game_over_if_traced(int trace) {
-    if (trace >= 100) {
-        printf("VANGUARD has traced your ip. count your days...\n");
-        printf("GAME OVER.\n");
-        exit(0);
-    }
-}
 
 
 // Waits for some milliseconds. Windows uses Sleep, Mac and Linux use nanosleep.
@@ -135,4 +130,32 @@ void checking_animation(int style) {
     if (style < 2) {
         printf("\r                                        \r");   // wipe the line
     }
+}
+
+// Red game over screen. Stops the game when trace reaches 100.
+// layer = the layer name shown on screen, like "layer1"
+void game_over_if_traced(int trace, const char layer[]) {
+    if (trace < 100) return;            // not traced yet, do nothing
+
+    setup_console();                    // make sure colours work on Windows
+
+    // Every line starts with the red colour code and ends with the reset code,
+    // so each line is red on its own.
+    printf(RED_ON "========================================================" RED_OFF "\n");
+    printf(RED_ON " [ALERT] INTRUSION DETECTED" RED_OFF "\n");
+    printf(RED_ON "========================================================" RED_OFF "\n");
+    printf(RED_ON "VANGUARD has locked your terminal session." RED_OFF "\n");
+    printf(RED_ON "Every keystroke, failed password attempt, and rogue packet has" RED_OFF "\n");
+    printf(RED_ON "been written to immutable audit logs." RED_OFF "\n");
+    printf("\n");
+    printf(RED_ON "  > Uplink severed: %s@vanguard terminated" RED_OFF "\n", layer);
+    printf(RED_ON "  > Source origin triangulated and flagged" RED_OFF "\n");
+    printf(RED_ON "  > deploying countermeasures..." RED_OFF "\n");
+    printf(RED_ON "your location has been traced." RED_OFF "\n");
+    printf(RED_ON "Count your days." RED_OFF "\n");
+    printf(RED_ON "========================================================" RED_OFF "\n");
+    printf(RED_ON "                       GAME OVER" RED_OFF "\n");
+    printf(RED_ON "========================================================" RED_OFF "\n");
+    fflush(stdout);
+    exit(0);                            // end the whole game
 }

@@ -12,7 +12,7 @@
 // functions that live in other files
 int read_command(char cmd[], char arg[]);
 int common_command(const char cmd[], int trace);
-void game_over_if_traced(int trace);
+void game_over_if_traced(int trace, const char layer[]);
 int run_layer2(int trace_in);
 void checking_animation(int style);
 
@@ -20,8 +20,8 @@ void checking_animation(int style);
 
 
 // global variables (every function below can use them)
-char first[4];       // first half of the word, like "sha"
-char second[4];
+char first[10];       // first half of the word, like "sha"
+char second[10];
 char mid[5];         // middle part of the word, like "dow"
 char symbol;         // special symbol: @ or # or $
 int number;          // two digit number, like 56
@@ -49,7 +49,7 @@ void make_puzzle(void) {
     else if (w == 6) { strcpy(first, "dig"); strcpy(mid, "i"); strcpy(second, "tal"); }
     else if (w == 7) { strcpy(first, "sec"); strcpy(mid, "ur"); strcpy(second, "ity"); }
     else if (w == 8) { strcpy(first, "ano"); strcpy(mid, "nym"); strcpy(second, "ous"); }
-    else if (w == 9) { strcpy(first, "alo"); strcpy(mid, "gori"); strcpy(second, "thm"); }
+    else if (w == 9) { strcpy(first, "al"); strcpy(mid, "gori"); strcpy(second, "thm"); }
     else if (w == 10) { strcpy(first, "bla"); strcpy(mid, "ck"); strcpy(second, "list"); }
     else { strcpy(first, "pha"); strcpy(mid, "n"); strcpy(second, "tom"); }
     // pick a symbol
@@ -94,9 +94,9 @@ void print_clue(int which, int slot)
  {
     if (which == 0 && slot == 1)
      {
-        if (variant == 0) printf("admin: reminder, my password starts with '%s'\n", first);
-        else if (variant == 1) printf("vault: first fragment saved as '%s'\n", first);
-        else printf("helpdesk: user said the password begins '%s'\n", first);
+        if (variant == 0) printf("admin: reminder, my password's starting 3 letters are '%s'\n", first);
+        else if (variant == 1) printf("vault: first 3 letters are saved as '%s'\n", first);
+        else printf("helpdesk: user said the password's first 3 letters are '%s'\n", first);
     }
     else if (which == 0 && slot == 2) 
     {
@@ -104,13 +104,13 @@ void print_clue(int which, int slot)
     }
     else if (which == 1 && slot == 1)
      {
-        if (variant == 0) printf("admin: the word in my password ends with '%s'\n", second);
-        else if (variant == 1) printf("vault: second fragment saved as '%s'\n", second);
-        else printf("helpdesk: user said the word finishes '%s'\n", second);
+        if (variant == 0) printf("admin: my password last 3 letters are '%s'\n", second);
+        else if (variant == 1) printf("vault: last 3 letters are saved as '%s'\n", second);
+        else printf("helpdesk: user said the password's last 3 letters are '%s'\n", second);
     }
     else if (which == 1 && slot == 2)
      {
-        printf("policy: join all the pieces with no spaces\n");
+        printf("policy: Decode the missing middle letters to reveal the secret password.\n");
     }
     else if (which == 2 && slot == 1) 
     {
@@ -218,25 +218,21 @@ int run_layer1(int trace_in)
             }
         }
        
-        else if (strcmp(cmd, "password") == 0) {
-            if (seen0 == 0 || seen1 == 0 || seen2 == 0 || seen3 == 0) {
-                printf("Read all four logs first.\n");
-            }
-            else if (arg[0] == '\0') {
-                printf("usage: password <answer>\n");
-            }
-            else if (strcmp(arg, password) == 0)
-           {   
+        else if (strcmp(cmd, "password") == 0) 
+        {
+            
+              if (strcmp(arg, password) == 0)
+              {   
                 checking_animation(ANIMATION_STYLE);
                 printf(GREEN "ACCESS GRANTED. Layer 1 complete.\n" RESET);
                 return run_layer2(trace);       // go to layer 2
-            }
+              }
             else
              {
                 checking_animation(ANIMATION_STYLE);
                 trace = trace + 10;              // wrong answer: trace goes up
                 printf(RED "ACCESS DENIED." RESET " trace: %d%%\n", trace);
-                game_over_if_traced(trace);
+                game_over_if_traced(trace, "layer1");
                 printf("hint: check spelling, order, and that there are no spaces.\n");
             }
         }
