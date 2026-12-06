@@ -250,7 +250,7 @@ int run_new_layer3(int trace_in) {
 #endif
 
     while (trace < 100) {
-        printf("layer3@vanguard:~$ ");
+        printf(GREEN "layer3@vanguard:~$ "RESET);
         fflush(stdout);
 
         if (fgets(input, sizeof(input), stdin) == NULL) {

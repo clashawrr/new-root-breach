@@ -208,7 +208,7 @@ void run_terminal(void){
         }
         else if (strcmp(cmd, "layer3") == 0){
             // hand control to layer 3; get the trace back when it ends
-            run_new_layer3(trace);
+            trace=run_new_layer3(trace);
         }
         else if (strcmp(cmd, "exit") == 0){
             printf("session terminated.");
