@@ -15,7 +15,7 @@ int common_command(const char cmd[], int trace);
 void game_over_if_traced(int trace, const char layer[]);
 int run_layer2(int trace_in);
 void checking_animation(int style);
-
+void story_intro(void);
 
 
 
@@ -30,7 +30,7 @@ int pos1;            // line where clue 1 is hidden
 int pos2;            // line where clue 2 is hidden
 int variant;         // which wording of the clues is used (0, 1 or 2)
 int ready = 0;       // 0 = puzzle not made yet, 1 = made
-
+int intro_shown = 0;   // 0 = story not shown yet, 1 = already shown
 
 // STEP 1: make the puzzle (runs only once)
 void make_puzzle(void) {
@@ -49,8 +49,8 @@ void make_puzzle(void) {
     else if (w == 6) { strcpy(first, "dig"); strcpy(mid, "i"); strcpy(second, "tal"); }
     else if (w == 7) { strcpy(first, "sec"); strcpy(mid, "ur"); strcpy(second, "ity"); }
     else if (w == 8) { strcpy(first, "ano"); strcpy(mid, "nym"); strcpy(second, "ous"); }
-    else if (w == 9) { strcpy(first, "al"); strcpy(mid, "gori"); strcpy(second, "thm"); }
-    else if (w == 10) { strcpy(first, "bla"); strcpy(mid, "ck"); strcpy(second, "list"); }
+    else if (w == 9) { strcpy(first, "alg"); strcpy(mid, "ori"); strcpy(second, "thm"); }
+    else if (w == 10) { strcpy(first, "bla"); strcpy(mid, "ckl"); strcpy(second, "ist"); }
     else { strcpy(first, "pha"); strcpy(mid, "n"); strcpy(second, "tom"); }
     // pick a symbol
     w = rand() % 3;
@@ -181,6 +181,10 @@ int run_layer1(int trace_in)
     {
         make_puzzle();
         ready = 1;
+    }
+     if (intro_shown == 0) {
+        story_intro();
+        intro_shown = 1;
     }
     print_intro();
 
