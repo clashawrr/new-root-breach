@@ -15,9 +15,10 @@ add_executable(root_breach
     src/animations.c
     src/common.c
     src/layer1.c
-    src/placeholderlayer2.c
+    
     src/intro.c
     src/effects.c
+    src/layer2.c
 )
 
 if(MSVC)
