@@ -132,7 +132,7 @@ void print_clue(int which, int slot)
     }
     else 
     {
-         printf("policy: a password is a word, then a symbol, then a number\n");
+         printf("policy: a password is a word, then a symbol, then a number without spaces.\n");
     }
 }
 
