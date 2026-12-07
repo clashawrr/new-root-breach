@@ -13,6 +13,7 @@ add_executable(root_breach
     src/newlayer3.c
     src/sudoterminal.c
     src/animations.c
+    src/layer2.c
 )
 
 if(MSVC)

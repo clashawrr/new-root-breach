@@ -7,6 +7,7 @@
 
 // The only link to layer 3. Takes the current trace, returns the trace on exit.
 int run_new_layer3(int trace_in);
+int run_layer2(int trace_in);
 
 static char input[INPUT_SIZE];
 static char cmd[32];
@@ -201,6 +202,9 @@ void run_terminal(void){
         else if (strcmp(cmd, "layer3") == 0){
             // hand control to layer 3; get the trace back when it ends
             run_new_layer3(trace);
+        }
+        else if (strcmp(cmd, "layer2")==0){
+            run_layer2(trace);
         }
         else if (strcmp(cmd, "exit") == 0){
             printf("session terminated.");
