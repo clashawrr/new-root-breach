@@ -22,7 +22,7 @@ void story_intro(void);
 // global variables (every function below can use them)
 char first[10];       // first half of the word, like "sha"
 char second[10];
-char mid[5];         // middle part of the word, like "dow"
+
 char symbol;         // special symbol: @ or # or $
 int number;          // two digit number, like 56
 char password[20];   // full password, like shadow56
@@ -40,18 +40,18 @@ void make_puzzle(void) {
     w = rand() % 12;         // random number from 0 to 11
 
     // pick a word by splitting it into two halves
-    if (w == 0) { strcpy(first, "for"); strcpy(mid, "bid"); strcpy(second, "den"); }
-    else if (w == 1) { strcpy(first, "vir"); strcpy(mid, "u"); strcpy(second, "ses"); }
-    else if (w == 2) { strcpy(first, "ter"); strcpy(mid, "mi"); strcpy(second, "nal"); }
-    else if (w == 3) { strcpy(first, "sec"); strcpy(mid, "r"); strcpy(second, "ets"); }
-    else if (w == 4) { strcpy(first, "tra"); strcpy(mid, "ck"); strcpy(second, "ing"); }
-    else if (w == 5) { strcpy(first, "aut"); strcpy(mid, "hor"); strcpy(second, "ize"); }
-    else if (w == 6) { strcpy(first, "dig"); strcpy(mid, "i"); strcpy(second, "tal"); }
-    else if (w == 7) { strcpy(first, "sec"); strcpy(mid, "ur"); strcpy(second, "ity"); }
-    else if (w == 8) { strcpy(first, "ano"); strcpy(mid, "nym"); strcpy(second, "ous"); }
-    else if (w == 9) { strcpy(first, "alg"); strcpy(mid, "ori"); strcpy(second, "thm"); }
-    else if (w == 10) { strcpy(first, "bla"); strcpy(mid, "ckl"); strcpy(second, "ist"); }
-    else { strcpy(first, "pha"); strcpy(mid, "n"); strcpy(second, "tom"); }
+    if (w == 0) { strcpy(first, "acc"); strcpy(second, "ess"); }
+    else if (w == 1) { strcpy(first, "bre"); strcpy(second, "ach"); }
+    else if (w == 2) { strcpy(first, "hid"); strcpy(second, "den"); }
+    else if (w == 3) { strcpy(first, "dec"); strcpy(second, "ode"); }
+    else if (w == 4) { strcpy(first, "enc"); strcpy(second, "ode"); }
+    else if (w == 5) { strcpy(first, "sec"); strcpy(second, "ret"); }
+    else if (w == 6) { strcpy(first, "ser"); strcpy(second, "ver"); }
+    else if (w == 7) { strcpy(first, "hac"); strcpy(second, "ker"); }
+    else if (w == 8) { strcpy(first, "rid"); strcpy(second, "dle"); }
+    else if (w == 9) { strcpy(first, "sha"); strcpy(second, "dow"); }
+    else if (w == 10) { strcpy(first, "cry"); strcpy(second, "pto"); }
+    else { strcpy(first, "esc"); strcpy(second, "ape"); }
     // pick a symbol
     w = rand() % 3;
     if (w == 0) symbol = '@';
@@ -65,7 +65,7 @@ void make_puzzle(void) {
 
     // join first + second + symbol + number into the password
     // %c is the blank for ONE character
-    sprintf(password, "%s%s%s%c%d", first, mid, second, symbol, number);
+    sprintf(password, "%s%s%c%d", first, second, symbol, number);
 }
 
 
