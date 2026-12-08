@@ -10,21 +10,19 @@ add_executable(root_breach
     src/mainmenu.c
     src/boot.c
     src/terminal.c
+    src/layer1.c
+    src/layer2.c
     src/newlayer3.c
     src/sudoterminal.c
     src/animations.c
     src/common.c
-    src/layer1.c
-    
-    src/intro.c
     src/effects.c
-    src/layer2.c
+    src/intro.c
 )
 
 if(MSVC)
-    target_compile_options(root_breach PRIVATE /W4)
     target_compile_definitions(root_breach PRIVATE _CRT_SECURE_NO_WARNINGS)
-
+    target_compile_options(root_breach PRIVATE /W4 /utf-8)
 else()
     target_compile_options(root_breach PRIVATE -Wall -Wextra -Wpedantic)
 endif()

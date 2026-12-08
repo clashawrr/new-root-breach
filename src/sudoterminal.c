@@ -24,7 +24,7 @@
         printf("deploy only after disabling VANGUARD or face the consequences.\n\n");
 
         while (trace < 100) {
-            printf("root@vanguard:~# ");
+            printf(RED"root@vanguard:~# "RESET);
             fflush(stdout);
 
             if (fgets(input, sizeof(input), stdin) == NULL) {

@@ -16,6 +16,7 @@
 #define GREEN "\033[1;32m"
 #define RESET "\033[0m"
 #define RED   "\033[1;31m"
+#define CYAN "\033[1;36m";
 
 // Provided by other files
 int sudoterminal(int trace_in);
@@ -228,12 +229,13 @@ int run_new_layer3(int trace_in) {
         caesar_random_shift(passwd, &shift);
         ready = 1;
     }
-
+    printf(GREEN"=== LAYER 3: SUDO PASSWORD CIPHER ==="RESET"\n\n");
     printf("type help for a list of commands\n\n");
     printf("a password has been intercepted.\n");
     //printf("The Caesar cipher works by replacing each letter in a string with another letter a fixed number of positions down the alphabet.\n\n");
    
-    printf("Caesar Cipher: It is a secret code technique in which each letter of a message is replaced by another letter by shifting it a fixed number of places in the alphabet.\n\n");
+    printf("Caesar Cipher: It is a secret code technique in which each letter of a message is replaced by another letter\n");
+    printf("by shifting it a fixed number of places in the alphabet.\n\n");
     printf("Example:\n");
     printf("- A -> D\n");
     printf("- B -> E\n");
@@ -334,8 +336,8 @@ int run_new_layer3(int trace_in) {
             }
         }
         else if (strcmp(cmd, "exit") == 0) {
-            printf("exiting layer3...\n");
-            break;
+            printf("session terminated\n");
+            exit(0);
         }
         else if (strcmp(cmd, "clear") == 0) {
             printf("warning: clear will clear the terminal, wiping everything printed in the terminal.\n");

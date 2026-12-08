@@ -1,4 +1,4 @@
- #include <stdio.h>
+#include <stdio.h>
 #include <string.h>
 #include <time.h>
 #include <stdlib.h>
@@ -12,6 +12,7 @@
 #define GREEN "\033[1;32m"
 #define RESET "\033[0m"
 #define RED   "\033[1;31m"
+#define CYAN  "\033[1;36m"
 
 // Provided by other files
 int run_new_layer3(int trace_in);
@@ -181,6 +182,8 @@ static void shuffle_order(void) {
 
 /* ---------- guess ---------- */
 
+// Checks one guess. On a correct guess it only sets hasSolved:
+// run_layer2 sees the flag and moves on to layer 3.
 static void do_guess(const char *arg) {
     int g;
 
@@ -192,17 +195,13 @@ static void do_guess(const char *arg) {
         printf("guess: number must be between 1 and %d\n", MAX_NUMBER);
         return;
     }
-    if (hasSolved) {
-        printf("guess: layer 2 already breached. type 'layer3'.\n");
-        return;
-    }
 
     guesses_used++;
 
     if (g == secret) {
         printf(GREEN "access code accepted!" RESET "\n");
+        printf("command " GREEN "sudo " RESET "has been unlocked!\n\n");
         hasSolved = 1;
-        printf("security layer 2 breached. type 'layer3' to go deeper.\n");
         return;
     }
 
@@ -234,7 +233,8 @@ static void do_guess(const char *arg) {
 
 /* ---------- entry point ---------- */
 
-// Takes the current trace, returns it when the layer 2 session ends.
+// Takes the current trace. When the player solves layer 2 it runs layer 3
+// and returns the trace layer 3 ends with.
 int run_layer2(int trace_in) {
     char input[100];
     char cmd[32];
@@ -248,9 +248,10 @@ int run_layer2(int trace_in) {
         shuffle_order();
         ready = 1;
     }
-
+    printf(CYAN "\n===LAYER 2 - FIND ACCESS CODE ===\n\n" RESET);
     printf("type help for a list of commands\n\n");
     printf("layer 2: a vault is protected by a secret access code.\n");
+    printf("the vault contains an important command needed to reach root.\n");
     printf("the code is a whole number between 1 and %d.\n", MAX_NUMBER);
     printf("every wrong guess reveals a new fact about the number\n");
     printf("(prime, root, cube, even, divisible by 3...). use them to narrow it down.\n");
@@ -262,7 +263,7 @@ int run_layer2(int trace_in) {
 #endif
 
     while (trace < 100) {
-        printf("layer2@vanguard:~$ ");
+        printf(GREEN "layer2@vanguard:~$ " RESET);
         fflush(stdout);
 
         if (fgets(input, sizeof(input), stdin) == NULL) {
@@ -284,7 +285,7 @@ int run_layer2(int trace_in) {
             printf("GENERAL:\n");
             printf("  ls  cat  whoami  pwd  hostname  history  man  clear  exit\n");
             printf("ACCESS:\n");
-            printf("  trace  status  guess  layer2  layer3\n\n");
+            printf("  trace  status  guess  layer2\n\n");
             printf("type 'man <command>' for details of usage of command.\n\n");
         }
         else if (strcmp(cmd, "ls") == 0) {
@@ -296,6 +297,13 @@ int run_layer2(int trace_in) {
         }
         else if (strcmp(cmd, "guess") == 0) {
             do_guess(arg);
+
+            if (hasSolved) {
+                printf("loading layer3...\n\n");
+                unisleep(3000);
+                trace = run_new_layer3(trace);   // layer 3 -> root terminal
+                break;                           // layer 2 is finished
+            }
         }
         else if (strcmp(cmd, "layer2") == 0) {
             printf("layer2: already in layer2\n");
@@ -305,20 +313,9 @@ int run_layer2(int trace_in) {
                 printf("%4d  %s\n", i + 1, history[i]);
             }
         }
-        else if (strcmp(cmd, "layer3") == 0) {
-            if (hasSolved == 0) {
-                printf("layer3: permission denied. breach layer 2 first.\n");
-                trace += WRONG_GUESS_COST;
-                check_game_over();
-            }
-            else {
-                trace = run_new_layer3(trace);
-                break;      // leave layer 2 when layer 3 ends
-            }
-        }
         else if (strcmp(cmd, "exit") == 0) {
-            printf("exiting layer2...\n");
-            break;
+            printf("session terminated.\n");
+            exit(0);                             // no guest terminal yet, so quit the game
         }
         else if (strcmp(cmd, "clear") == 0) {
             printf("warning: clear will clear the terminal, wiping everything printed in the terminal.\n");
@@ -340,8 +337,7 @@ int run_layer2(int trace_in) {
             printf("trace: %d%%\n", trace);
         }
         else if (strcmp(cmd, "status") == 0) {
-            if (hasSolved) printf("status: layer 2 breached\n");
-            else printf("status: secure, guesses left: %d\n", MAX_GUESSES - guesses_used);
+            printf("status: secure, guesses left: %d\n", MAX_GUESSES - guesses_used);
         }
         else if (strcmp(cmd, "man") == 0) {
             if (arg[0] == '\0') printf("man: usage: man <command>\n");
@@ -391,13 +387,9 @@ int run_layer2(int trace_in) {
                 printf("layer2: usage: layer2\n");
                 printf("you are already in layer 2.\n");
             }
-            else if (strcmp(arg, "layer3") == 0) {
-                printf("layer3: usage: layer3\n");
-                printf("opens a layer 3 session. requires layer 2 to be breached.\n");
-            }
             else if (strcmp(arg, "exit") == 0) {
                 printf("exit: usage: exit\n");
-                printf("exits the current layer or session.\n");
+                printf("exits the game.\n");
             }
             else if (strcmp(arg, "man") == 0) {
                 printf("man: usage: man <command>\n");
@@ -414,5 +406,5 @@ int run_layer2(int trace_in) {
         }
     }
 
-    return trace;   // hand the trace back to the main terminal
+    return trace;   // hand the trace back to whoever called this layer
 }

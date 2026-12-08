@@ -23,7 +23,7 @@ static int trace = 0;
 static const char *default_names[2] = {"readme.txt", "notes.txt"};
 static const char *default_content[2] = {
     "Vanguard Systems internal terminal.\nUnauthorized access is logged.",
-    "TODO: rotate credentials. Someone keeps touching the logs."
+    "TODO: breach all layers starting from layer1 to reach root terminal."
 };
 
 // ---------- helpers ----------
@@ -88,7 +88,7 @@ static void cmd_help(void){
     printf("GENERAL:\n");
     printf("  ls  cat  whoami  pwd  hostname  history  man  clear  exit\n");
     printf("ACCESS:\n");
-    printf("  trace  status layer1 layer3\n\n");
+    printf("  trace  status layer1\n\n");
     printf("type 'man <command>' for details of usage of command.\n\n");
 }
 
