@@ -119,8 +119,11 @@ static void print_clue(int which, int slot) {
         else if (variant == 1) printf("vault: special character stored is '%c'\n", symbol);
         else printf("helpdesk: user said the symbol is '%c'\n", symbol);
     }
-    else {
-        printf("policy: a password is a word, then a symbol, then a number\n");
+
+    else 
+    {
+         printf("policy: a password is a word, then a symbol, then a number without spaces.\n");
+
     }
 }
 
@@ -201,7 +204,7 @@ int run_layer1(int trace_in) {
                 trace = trace + 10;              // wrong answer: trace goes up
                 printf(RED "ACCESS DENIED." RESET " trace: %d%%\n", trace);
                 game_over_if_traced(trace, "layer1");
-                printf("hint: check spelling, order, and that there are no spaces.\n");
+                printf("hint: Password also includes numbers,special characters and a meaningful word.\n");
             }
         }
         else if (strcmp(cmd, "exit") == 0) {
