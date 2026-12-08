@@ -259,7 +259,7 @@ int run_layer2(int trace_in) {
     printf("you have %d guesses. every wrong guess raises your trace\n", MAX_GUESSES);
     printf("and tells you higher or lower.\n\n");
 #if DEBUG_SHOW_NUMBER
-    printf("[DEBUG DELETE B4 release!] secret = %d\n", secret);
+    //printf("[DEBUG DELETE B4 release!] secret = %d\n", secret);
 #endif
 
     while (trace < 100) {

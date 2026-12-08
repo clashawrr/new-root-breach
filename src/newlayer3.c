@@ -248,7 +248,7 @@ int run_new_layer3(int trace_in) {
      printf("your task is to decrypt the password using the shift value printed in the logs.\n\n");
     printf("encrypted password: %s\n\n", passwd);
 #if DEBUG_SHOW_SHIFT
-    printf("[DEBUG DELETE B4 release!] shift = %d\n", shift);
+    //printf("[DEBUG DELETE B4 release!] shift = %d\n", shift);
 #endif
 
     while (trace < 100) {
