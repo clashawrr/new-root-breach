@@ -323,7 +323,7 @@ int run_new_layer3(int trace_in) {
                 }
                 pw[strcspn(pw, "\n")] = '\0';
 
-                if (strcmp(pw, "password") == 0) {
+                if (strcmp(pw, "backdoor") == 0) {
                     printf("[sudo] authentication successful\n");
                     trace = sudoterminal(trace);
                     break;      // leave layer 3 when the root session ends

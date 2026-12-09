@@ -110,7 +110,7 @@ void print_clue(int which, int slot)
     }
     else if (which == 1 && slot == 2)
      {
-        printf("policy: Decode the missing middle letters to reveal the secret password.\n");
+        //printf("policy: Decode the missing middle letters to reveal the secret password.\n");
     }
     else if (which == 2 && slot == 1) 
     {
