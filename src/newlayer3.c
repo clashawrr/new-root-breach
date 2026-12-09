@@ -27,7 +27,7 @@ void unisleep(int nms);
 static int shift = 0;                // the one shared shift (logs read this)
 static int ready = 0;                // has the shift been generated yet?
 static int trace = 0;
-static char passwd[] = "password";   // gets encrypted in place
+static char passwd[] = "backdoor";   // gets encrypted in place
 static int hasDecrypted = 0;         // 1 once the player finds the right shift
 
 // code for windows terminal font coloring
@@ -203,12 +203,12 @@ static void do_decrypt(const char *arg) {
     decryptanimation();
 
     if (guess == shift) {
-        printf("decryption successful!\n");
+        printf("decryption successful!\n\n");
         hasDecrypted = 1;
-        printf(GREEN "password: password" RESET "\n");
+        printf(GREEN "password: backdoor" RESET "\n");
         printf("use 'sudo -i' to enter root terminal.\n");
     } else {
-        printf("decryption failed.\n");
+        printf(RED"decryption failed.\n"RESET);
         trace += WRONG_GUESS_COST;
     }
     check_game_over();

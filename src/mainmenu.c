@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 #define CLEAR_SCREEN "\033[2J\033[3J\033[H"
+#define GREEN "\033[1;32m"
+#define RESET "\033[0m"
 extern int isVanguardDisabled;
 void run_boot(void);
 int run_layer1(int trace_in);
@@ -12,14 +14,14 @@ void mainmenu(void){
     printf(CLEAR_SCREEN);
     fflush(stdout);
     printf("[placeholder] rootbreach alpha\n\n");
-    printf("resize your terminal to fullscreen for best experience.\n\n");
-    printf("for best experience, use either:\n");
-    printf("Windows 10 1511+ \n");
-    printf("Windows 11\n");
-    printf("All macOS versions\n");
-    printf("All linux kernels\n");
-    printf("[start] to start\n");
-    printf("[exit] to exit\n");
+    printf(GREEN"resize your terminal to fullscreen for best experience."RESET"\n\n");
+    //printf("for best experience, use either:\n");
+    //printf("Windows 10 1511+ \n");
+    //printf("Windows 11\n\n");
+    //printf("macOS\n\n");
+    //printf("Linux\n\n");
+    printf("type 'start' to start\n");
+    printf("type 'exit' to exit\n");
     char input[100];
     while (1){
         printf("> ");
@@ -41,23 +43,24 @@ void mainmenu(void){
             isVanguardDisabled = 0;
             sudoterminal(0);
         }
-        else if (strncmp(input, "layer1", 6) == 0){
+        else if (strncmp(input, "devlayer1", 6) == 0){
             run_layer1(0);
         }
-        else if (strncmp(input, "layer2", 6) == 0){
+        else if (strncmp(input, "devlayer2", 6) == 0){
             run_layer2(0);
         }
-        else if (strncmp(input, "layer3", 6) == 0){
+        else if (strncmp(input, "devlayer3", 6) == 0){
             run_new_layer3(0);
         }
         else if (strncmp(input, "help", 4) == 0){
             printf("available commands:\n");
             printf("  start - start the game\n");
             printf("  exit - exit the program\n");
-            printf("  layer1 - enter layer1 (for testing)\n");
-            printf("  layer2 - enter layer2 (for testing)\n");
-            printf("  layer3 - enter layer3 (for testing)\n");
-            printf("  sudodevlayer3 - enter root terminal (for testing)\n");
+            printf("  devlayer1 - enter layer1 (for testing)\n");
+            printf("  devlayer2 - enter layer2 (for testing)\n");
+            printf("  devlayer3 - enter layer3 (for testing)\n");
+            printf("  sudodevlayer3 - enter root terminal with VANGUARD disabled (for testing)\n");
+            printf(" evanguardlayer3 - enter root terminal with VANGUARD enabled. (for testing)\n");
         }
         else printf("invalid command. type 'start' or 'exit'\n");
     }
