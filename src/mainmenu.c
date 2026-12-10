@@ -13,7 +13,14 @@ int sudoterminal(int trace_in);
 void mainmenu(void){
     printf(CLEAR_SCREEN);
     fflush(stdout);
-    printf("[placeholder] rootbreach alpha\n\n");
+    //printf("[placeholder] rootbreach alpha\n\n");
+    printf(" ____   ___   ___ _____   ____  ____  _____    _    ____ _   _ \n");
+    printf("|  _ \\ / _ \\ / _ \\_   _| | __ )|  _ \\| ____|  / \\  / ___| | | |\n");
+    printf("| |_) | | | | | | || |   |  _ \\| |_) |  _|   / _ \\| |   | |_| |\n");
+    printf("|  _ <| |_| | |_| || |   | |_) |  _ <| |___ / ___ \\ |___|  _  |\n");
+    printf("|_| \\_\\\\___/ \\___/ |_|   |____/|_| \\_\\_____/_/   \\_\\____|_| |_|\n");
+    printf("\n");
+
     printf(GREEN"resize your terminal to fullscreen for best experience."RESET"\n\n");
     //printf("for best experience, use either:\n");
     //printf("Windows 10 1511+ \n");

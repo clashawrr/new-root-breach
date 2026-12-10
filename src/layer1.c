@@ -16,6 +16,7 @@ void game_over_if_traced(int trace, const char layer[]);
 int run_layer2(int trace_in);
 void checking_animation(int style);
 void story_intro(void);
+void unisleep(int nms);
 
 
 
@@ -157,9 +158,9 @@ void print_intro(void)
     printf("Welcome, guest. An admin left traces of a password in four logs.\n");
     printf("Your mission is to find it.\n\n");
     printf("Step 1: type 'ls' to see the log files.\n");
-    printf("Step 2: type 'cat <file>' to open each one.\n");
+    printf("Step 2: type 'cat <filename>' to open each one.\n");
     printf("Step 3: look for lines about passwords or numbers.\n");
-    printf(" Read carefully.Not every line is meant to help you.\n");
+    printf(" Read carefully. Not every line is meant to help you.\n");
     printf("Step 4: join the clues together.\n");
     printf("Step 5: type 'password <your answer>'.\n\n");
     printf("Type 'help' for commands,  'exit' to leave.\n\n");
@@ -229,6 +230,8 @@ int run_layer1(int trace_in)
               {   
                 checking_animation(ANIMATION_STYLE);
                 printf(GREEN "ACCESS GRANTED. Layer 1 complete.\n" RESET);
+                printf("loading layer2 ...");
+                unisleep(3000);
                 return run_layer2(trace);       // go to layer 2
               }
             else
