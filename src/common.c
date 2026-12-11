@@ -12,6 +12,7 @@
 #define RED_ON  "\033[1;31m"   // turn text red
 #define RED_OFF "\033[0m"      // back to normal colour
 
+void unisleep(int nms);
 /* Commands that every layer shares. No other file needs to repeat them. */
 
 // Prints the prompt, reads a line, splits it. Returns 0 on end of input.
@@ -145,16 +146,21 @@ void game_over_if_traced(int trace, const char layer[]) {
     printf(RED_ON " [ALERT] INTRUSION DETECTED" RED_OFF "\n");
     printf(RED_ON "========================================================" RED_OFF "\n");
     printf(RED_ON "VANGUARD has locked your terminal session." RED_OFF "\n");
+    unisleep(2000);
     printf(RED_ON "Every keystroke, failed password attempt, and rogue packet has" RED_OFF "\n");
     printf(RED_ON "been written to immutable audit logs." RED_OFF "\n");
     printf("\n");
+    unisleep(2000);
     printf(RED_ON "  > Uplink severed: %s@vanguard terminated" RED_OFF "\n", layer);
+    unisleep (1500);
     printf(RED_ON "  > Source origin triangulated and flagged" RED_OFF "\n");
+    unisleep(1500);
     printf(RED_ON "  > deploying countermeasures..." RED_OFF "\n");
+    unisleep(1500);
     printf(RED_ON "your location has been traced." RED_OFF "\n");
     printf(RED_ON "Count your days." RED_OFF "\n");
     printf(RED_ON "========================================================" RED_OFF "\n");
-    printf(RED_ON "                       GAME OVER" RED_OFF "\n");
+    printf(RED_ON "YOU LOSE.\nGAME OVER\n\n PLAY AGAIN FOR DIFFERENT ENDING." RED_OFF "\n");
     printf(RED_ON "========================================================" RED_OFF "\n");
     fflush(stdout);
     exit(0);                            // end the whole game

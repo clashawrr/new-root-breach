@@ -119,7 +119,7 @@
                     printf("your location has been traced\n");
                     printf("Count your days.\n");
                     printf("============================================================\n");
-                    printf("                         GAME OVER\n");
+                    printf("    YOU LOSE\nGAME OVER\n\n PLAY AGAIN FOR DIFFERENT ENDING.\n ");
                     printf("============================================================\n");
                     printf(RESET);
                     fflush(stdout);

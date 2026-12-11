@@ -113,7 +113,7 @@ static void check_game_over(void) {
         printf("your location has been traced.\n");
         printf("Count your days.\n");
         printf("============================================================\n");
-        printf("                         GAME OVER\n");
+        printf("  YOU LOSE\n GAME OVER\n\n PLAY AGAIN FOR DIFFERENT ENDING\n");
         printf("============================================================\n");
         printf(RESET);
         fflush(stdout);
