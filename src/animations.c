@@ -447,7 +447,7 @@ static const char *shutdown_lines[] = {
     "[ 1429.041229] acpi: Preparing to enter system sleep state S5",
     "[ 1429.055812] reached target poweroff",
     "============================================================",
-                             "                  YOU WIN",
+                             "                  VANGUARD IS DEFEATED",
     "============================================================"
 };
 

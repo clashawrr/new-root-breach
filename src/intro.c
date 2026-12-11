@@ -27,7 +27,7 @@ void story_intro(void) {
     fflush(stdout);
     wait_ms(800);
 
-    printf("\nYear 2031.\n");
+    printf("\nYear 2091.\n");
     fflush(stdout);
     wait_ms(600);
     printf("VANGUARD controls every bank, every camera and every secret on Earth.\n");
